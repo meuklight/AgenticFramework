@@ -1,0 +1,13 @@
+# Optional UI container. The Python API/Devin adapter runs on the host, where
+# Devin CLI, its authentication and the target Git checkout already exist.
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      API_TARGET: http://host.docker.internal:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
